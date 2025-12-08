@@ -11,10 +11,6 @@ dist/
 dist-ssr/
 .vite/
 
-# Environment variables
-.env*
-!.env.example
-
 # Editor
 .DS_Store
 .vscode/*

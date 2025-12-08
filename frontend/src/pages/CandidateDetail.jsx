@@ -72,7 +72,7 @@ export default function CandidateDetail() {
 
   const openPdf = async (candidate) => {
     try {
-      const backendUrl = import.meta.env.VITE_API_URL || 'http://localhost:3000';
+      const backendUrl = import.meta.env.VITE_API_URL;
       const fileName = candidate.filePath.split(/[\\/]/).pop();
       const fileUrl = `${backendUrl}/files/${encodeURIComponent(fileName)}`;
 
