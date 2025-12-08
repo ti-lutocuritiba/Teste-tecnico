@@ -10,6 +10,7 @@ const {
     ConflictError
 } = require('../utils/errors');
 const { sanitizeText, sanitizeName, sanitizeEmail, sanitizePhone } = require('../services/pdf/textSanitizer');
+const { normalizeFileName } = require("../utils/fileName");
 
 const isValidCep = (cep) => /^\d{8}$/.test(cep?.replace(/\D/g, ''));
 
@@ -55,6 +56,9 @@ exports.createCandidate = async (req, res, next) => {
             });
 
             candidateData = result.candidateData;
+
+            candidateData.fileName = normalizeFileName(req.file.originalname, candidateData.name);
+            candidateData.filePath = req.file.path;
 
             if (result.isScanned && (!req.body.name || !req.body.email)) {
                 deleteFile(req.file.path);
@@ -209,6 +213,7 @@ exports.updateCandidate = async (req, res, next) => {
         if (number) updateData.number = number;
 
         await candidateRepository.update(candidate, updateData);
+        await candidate.reload();
 
         logger.info('Candidato atualizado', {
             candidateId: id,
@@ -318,7 +323,6 @@ exports.updateCandidateFile = async (req, res, next) => {
         }
 
         const updateData = {
-            fileName: req.file.originalname,
             filePath: req.file.path,
             resumeContent: sanitizeText(pdfData.text) || pdfData.text || ""
         };
@@ -328,6 +332,11 @@ exports.updateCandidateFile = async (req, res, next) => {
             if (pdfData.email) updateData.email = sanitizeEmail(pdfData.email);
             if (pdfData.phone) updateData.phoneNumber = sanitizePhone(pdfData.phone);
         }
+
+        updateData.fileName = normalizeFileName(
+            req.file.originalname,
+            updateData.name || candidate.name
+        );
 
         deleteFile(candidate.filePath);
 

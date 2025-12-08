@@ -22,22 +22,15 @@ function extractEmail(text) {
 }
 
 function extractPhone(text) {
-  const regex = /\(?\s*(\d{2})\s*\)?\s*(\d{4,5})[-\s]?(\d{4})/g;
+  if (!text) return null;
+
+  const regex = /(?:\+?55)?\s*\(?(?<ddd>\d{2})\)?\s*(?:9\s*)?(?<p1>\d{4,5})[-\s]?(?<p2>\d{4})/g;
 
   let match;
   while ((match = regex.exec(text)) !== null) {
-    const ddd = match[1];
-    const part1 = match[2];
-    const part2 = match[3];
+    const { ddd, p1, p2 } = match.groups;
 
-    const dddNum = parseInt(ddd);
-    if (dddNum < 11 || dddNum > 99) continue;
-
-    if (part1.length === 5) {
-      return `(${ddd}) ${part1}-${part2}`;
-    } else if (part1.length === 4) {
-      return `(${ddd}) ${part1}-${part2}`;
-    }
+    return `(${ddd}) ${p1}-${p2}`;
   }
 
   return null;
