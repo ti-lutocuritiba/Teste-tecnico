@@ -1,9 +1,3 @@
-Claro — vou **atualizar o README** adicionando os endpoints que estavam faltando relacionados a **upload, atualização de arquivo PDF e atualização parcial por PDF**, além de esclarecer como funciona o fluxo `updateFromPdf`.
-
-Vou manter o mesmo estilo e sem emojis.
-
----
-
 # Sistema de Cadastro de Candidatos com Análise de CV
 
 API REST para cadastro e gerenciamento de candidatos com extração automática de dados de currículos em PDF.
